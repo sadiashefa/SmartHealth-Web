@@ -1,0 +1,42 @@
+import React from 'react';
+import { Button as MuiButton } from '@mui/material';
+
+const Button = ({
+  children,
+  variant = 'contained',
+  color = 'primary',
+  size = 'medium',
+  fullWidth = false,
+  disabled = false,
+  onClick,
+  type = 'button',
+  startIcon,
+  endIcon,
+  sx = {},
+  ...props
+}) => {
+  return (
+    <MuiButton
+      variant={variant}
+      color={color}
+      size={size}
+      fullWidth={fullWidth}
+      disabled={disabled}
+      onClick={onClick}
+      type={type}
+      startIcon={startIcon}
+      endIcon={endIcon}
+      sx={{
+        borderRadius: '8px',
+        textTransform: 'none',
+        fontWeight: 'bold',
+        ...sx,
+      }}
+      {...props}
+    >
+      {children}
+    </MuiButton>
+  );
+};
+
+export default Button;
